@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F0F9">
+  <meta name="description" content="Novo Lar - Protótipo acadêmico de cuidado, informação e acolhimento.">
+  <title>Novo Lar | Cuidado & Acolhimento</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOGIN E CADASTRO -->
+  <section class="auth-screen" id="authScreen">
+
+    <div class="auth-card">
+
+      <div class="auth-brand">
+        <img src="logo-novo-lar.jpg" alt="Logo Novo Lar">
+        <div>
+          <strong>Novo Lar</strong>
+          <small>Cuidado & Acolhimento</small>
+        </div>
+      </div>
+
+      <div class="auth-welcome">
+        <span class="eyebrow">UM ESPAÇO DE ACOLHIMENTO</span>
+        <h1 id="authTitle">Que bom ter você aqui.</h1>
+        <p id="authSubtitle">Entre na sua conta para acompanhar sua jornada.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" type="button">
+          Entrar
+        </button>
+
+        <button class="auth-tab" id="registerTab" type="button">
+          Criar conta
+        </button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+
+        <label>
+          E-mail
+          <input
+            id="loginEmail"
+            type="email"
+            placeholder="seuemail@exemplo.com"
+            required
+            autocomplete="username">
+        </label>
+
+        <label>
+          Senha
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="Digite sua senha"
+            required
+            autocomplete="current-password">
+        </label>
+
+        <button class="btn btn-primary btn-full" type="submit">
+          Entrar na minha conta <span>→</span>
+        </button>
+
+        <p class="auth-error" id="loginError" role="alert"></p>
+
+      </form>
+
+      <form id="registerForm" class="auth-form" hidden>
+
+        <label>
+          Como podemos chamar você?
+          <input
+            id="registerName"
+            type="text"
+            placeholder="Seu nome"
+            required
+            maxlength="60"
+            autocomplete="name">
+        </label>
+
+        <label>
+          E-mail
+          <input
+            id="registerEmail"
+            type="email"
+            placeholder="seuemail@exemplo.com"
+            required
+            autocomplete="email">
+        </label>
+
+        <label>
+          Crie uma senha
+          <input
+            id="registerPassword"
+            type="password"
+            placeholder="Mínimo de 6 caracteres"
+            minlength="6"
+            required
+            autocomplete="new-password">
+        </label>
+
+        <label>
+          Confirme sua senha
+          <input
+            id="registerConfirm"
+            type="password"
+            placeholder="Digite novamente"
+            minlength="6"
+            required
+            autocomplete="new-password">
+        </label>
+
+        <button class="btn btn-primary btn-full" type="submit">
+          Criar minha conta <span>→</span>
+        </button>
+
+        <p class="auth-error" id="registerError" role="alert"></p>
+
+      </form>
+
+      <div class="auth-note">
+        Protótipo acadêmico: utilize somente dados fictícios.
+        Não informe senhas ou informações pessoais reais.
+      </div>
+
+    </div>
+
+    <div class="auth-side">
+
+      <span class="auth-deco deco-a">✿</span>
+      <span class="auth-deco deco-b">♡</span>
+
+      <div class="auth-side-copy">
+        <span class="tag tag-white">NOVO LAR</span>
+
+        <h2>Um novo capítulo começa com acolhimento.</h2>
+
+        <p>
+          Um espaço para organizar informações, acompanhar etapas
+          e encontrar orientação.
+        </p>
+      </div>
+
+      <img src="logo-novo-lar.jpg" alt="Ilustração do Novo Lar">
+
+    </div>
+
+  </section>
+
+
+  <!-- SISTEMA PRINCIPAL -->
+  <div class="app-shell" id="appShell" hidden>
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+      <a class="brand" href="#" data-page="inicio">
+        <img src="logo-novo-lar.jpg" alt="Logo Novo Lar">
+
+        <span>
+          <strong>Novo Lar</strong>
+          <small>Cuidado & Acolhimento</small>
+        </span>
+      </a>
+
+      <div class="side-label">MENU PRINCIPAL</div>
+
+      <nav class="side-nav" aria-label="Navegação principal">
+
+        <button class="nav-link active" type="button" data-page="inicio">
+          <span>⌂</span> Início
+        </button>
+
+        <button class="nav-link" type="button" data-page="jornada">
+          <span>✿</span> Minha jornada
+        </button>
+
+        <button class="nav-link" type="button" data-page="documentos">
+          <span>▤</span> Documentos
+          <i class="nav-count" id="docNavCount">2</i>
+        </button>
+
+        <button class="nav-link" type="button" data-page="perfis">
+          <span>♡</span> Perfis afetivos
+        </button>
+
+        <button class="nav-link" type="button" data-page="agenda">
+          <span>▦</span> Agenda
+        </button>
+
+        <button class="nav-link" type="button" data-page="mensagens">
+          <span>✉</span> Mensagens
+          <i class="nav-count">1</i>
+        </button>
+
+        <button class="nav-link" type="button" data-page="projeto">
+          <span>▧</span> Sobre o projeto
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+
+          <strong>Precisa de ajuda?</strong>
+          <p>A Lia pode orientar você.</p>
+
+          <button class="btn btn-light btn-small" type="button" data-open-chat>
+            Conversar com a Lia
+          </button>
+        </div>
+
+        <button class="nav-link" type="button" data-page="perfil">
+          <span>⚙</span> Meu perfil
+        </button>
+
+        <div class="side-foot">
+          Projeto de Extensão • IFPR
+        </div>
+
+      </div>
+
+    </aside>
+
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="main-area">
+
+      <!-- CABEÇALHO -->
+      <header class="topbar">
+
+        <button
+          class="mobile-menu icon-btn"
+          id="mobileMenu"
+          type="button"
+          aria-label="Abrir menu">
+          ☰
+        </button>
+
+        <div class="breadcrumb">
+          <span>Novo Lar</span>
+          <b>/</b>
+          <strong id="pageCrumb">Início</strong>
+        </div>
+
+        <div class="top-actions">
+
+          <button
+            class="icon-btn notification-btn"
+            id="notificationBtn"
+            type="button"
+            aria-label="Notificações">
+            ♧<i></i>
+          </button>
+
+          <button class="user-chip" type="button" data-page="perfil">
+            <span class="avatar" id="topAvatar">M</span>
+            <span id="topUser">Mariana</span>
+            <small>⌄</small>
+          </button>
+
+          <button
+            class="logout-btn"
+            id="logoutBtn"
+            type="button"
+            title="Sair da conta">
+            Sair
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <!-- CONTEÚDO DAS PÁGINAS -->
+      <div class="page-wrap">
+
+
+        <!-- =====================================
+             INÍCIO
+        ====================================== -->
+        <section class="page active" id="page-inicio">
+
+          <div class="welcome-row">
+
+            <div>
+              <div class="eyebrow">
+                <span class="live-dot"></span>
+                SUA JORNADA DE ACOLHIMENTO
+              </div>
+
+              <h1>
+                Olá, <span id="welcomeName">Mariana</span>
+                <span class="wave">♡</span>
+              </h1>
+
+              <p class="muted">
+                Cada passo importa. Continue no seu ritmo.
+              </p>
+            </div>
+
+            <button class="btn btn-outline" type="button" data-page="jornada">
+              Ver minha jornada <span>→</span>
+            </button>
+
+          </div>
+
+
+          <div class="hero-card">
+
+            <div class="hero-copy">
+
+              <span class="tag tag-white">SUA CAMINHADA</span>
+
+              <h2>
+                Um novo capítulo<br>
+                começa com acolhimento.
+              </h2>
+
+              <p>
+                Acompanhe suas etapas, organize seus documentos
+                e encontre orientação em um só lugar.
+              </p>
+
+              <button class="btn btn-white" type="button" data-page="jornada">
+                Continuar jornada <span>→</span>
+              </button>
+
+            </div>
+
+            <div class="hero-art">
+              <img src="logo-novo-lar.jpg" alt="Ilustração do Novo Lar">
+            </div>
+
+            <span class="hero-flower flower-one">✿</span>
+            <span class="hero-flower flower-two">✽</span>
+
+          </div>
+
+
+          <!-- INDICADORES -->
+          <div class="stats-grid">
+
+            <article class="stat-card">
+              <div class="stat-icon lilac">✿</div>
+
+              <div>
+                <span>Etapas concluídas</span>
+                <strong>3 <small>/ 6</small></strong>
+              </div>
+
+              <div class="stat-line">
+                <i style="width:50%"></i>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon pink">▤</div>
+
+              <div>
+                <span>Documentos enviados</span>
+                <strong>7 <small>/ 9</small></strong>
+              </div>
+
+              <div class="stat-line pink-line">
+                <i style="width:78%"></i>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon peach">♡</div>
+
+              <div>
+                <span>Próximo compromisso</span>
+                <strong class="stat-date">18 <small>NOV</small></strong>
+              </div>
+
+              <span class="stat-note">Entrevista psicossocial</span>
+            </article>
+
+          </div>
+
+
+          <!-- PAINÉIS -->
+          <div class="content-grid">
+
+            <section class="panel journey-panel">
+
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">ACOMPANHAMENTO</span>
+                  <h3>Etapas da jornada</h3>
+                </div>
+
+                <button class="text-button" type="button" data-page="jornada">
+                  Ver detalhes →
+                </button>
+              </div>
+
+              <div class="progress-head">
+                <span>Seu progresso</span>
+                <strong>50%</strong>
+              </div>
+
+              <div class="progress-track">
+                <i style="width:50%"></i>
+              </div>
+
+              <div class="mini-steps">
+
+                <div class="mini-step done">
+                  <span>✓</span>
+                  <b>Cadastro</b>
+                  <small>Concluído</small>
+                </div>
+
+                <div class="mini-step done">
+                  <span>✓</span>
+                  <b>Documentos</b>
+                  <small>Concluído</small>
+                </div>
+
+                <div class="mini-step current">
+                  <span>3</span>
+                  <b>Preparação</b>
+                  <small>Em andamento</small>
+                </div>
+
+                <div class="mini-step">
+                  <span>4</span>
+                  <b>Avaliação</b>
+                  <small>Próxima etapa</small>
+                </div>
+
+              </div>
+
+            </section>
+
+
+            <section class="panel appointment-panel">
+
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">NÃO ESQUEÇA</span>
+                  <h3>Próximo compromisso</h3>
+                </div>
+
+                <span class="calendar-mini">
+                  NOV<br><b>18</b>
+                </span>
+              </div>
+
+              <h4>Entrevista psicossocial</h4>
+
+              <p class="muted">
+                14:00 • Atendimento presencial
+              </p>
+
+              <div class="appointment-location">
+                ⌖ Fórum / Setor Técnico
+              </div>
+
+              <button class="btn btn-primary btn-full" type="button" data-page="agenda">
+                Ver agenda <span>→</span>
+              </button>
+
+            </section>
+
+          </div>
+
+
+          <!-- ACESSOS RÁPIDOS -->
+          <section class="panel quick-panel">
+
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">TUDO MAIS PERTO</span>
+                <h3>Acessos rápidos</h3>
+              </div>
+            </div>
+
+            <div class="quick-grid">
+
+              <button class="quick-card" type="button" data-page="documentos">
+                <span class="quick-icon">▤</span>
+                <b>Documentos</b>
+                <small>Envie e acompanhe arquivos</small>
+                <em>→</em>
+              </button>
+
+              <button class="quick-card" type="button" data-page="perfis">
+                <span class="quick-icon pink">♡</span>
+                <b>Perfis afetivos</b>
+                <small>Conheça histórias e perfis</small>
+                <em>→</em>
+              </button>
+
+              <button class="quick-card" type="button" data-page="mensagens">
+                <span class="quick-icon peach">✉</span>
+                <b>Mensagens</b>
+                <small>Fale com a equipe</small>
+                <em>→</em>
+              </button>
+
+              <button class="quick-card" type="button" data-open-chat>
+                <span class="quick-icon green">✦</span>
+                <b>Assistente Lia</b>
+                <small>Tire dúvidas sobre a jornada</small>
+                <em>→</em>
+              </button>
+
+            </div>
+
+          </section>
+
+        </section>
+
+
+        <!-- =====================================
+             MINHA JORNADA
+        ====================================== -->
+        <section class="page" id="page-jornada">
+
+          <div class="page-title">
+            <span class="eyebrow">PASSO A PASSO</span>
+            <h1>Minha jornada</h1>
+            <p class="muted">Acompanhe cada etapa do processo.</p>
+          </div>
+
+          <div class="panel journey-summary">
+
+            <div>
+              <span class="eyebrow">PROGRESSO GERAL</span>
+              <h2>Você está construindo um novo caminho.</h2>
+              <p class="muted">3 de 6 etapas concluídas</p>
+            </div>
+
+            <div class="big-progress">
+              50<small>%</small>
+            </div>
+
+            <div class="progress-track">
+              <i style="width:50%"></i>
+            </div>
+
+          </div>
+
+
+          <div class="timeline" id="timeline">
+
+            <article class="timeline-item completed">
+              <span class="timeline-mark">✓</span>
+
+              <div class="panel">
+                <span class="status status-done">CONCLUÍDA</span>
+                <h3>Cadastro inicial</h3>
+                <p>Seus dados iniciais foram registrados.</p>
+                <small>Etapa 1 • Finalizada</small>
+              </div>
+            </article>
+
+            <article class="timeline-item completed">
+              <span class="timeline-mark">✓</span>
+
+              <div class="panel">
+                <span class="status status-done">CONCLUÍDA</span>
+                <h3>Entrega de documentos</h3>
+                <p>Documentos recebidos para conferência.</p>
+                <small>Etapa 2 • Finalizada</small>
+              </div>
+            </article>
+
+            <article class="timeline-item active-step">
+              <span class="timeline-mark">3</span>
+
+              <div class="panel">
+                <span class="status status-progress">EM ANDAMENTO</span>
+                <h3>Preparação e orientação</h3>
+                <p>Trilha educativa e encontros de preparação.</p>
+
+                <button class="btn btn-soft btn-small" id="openModules" type="button">
+                  Explorar módulos →
+                </button>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-mark">4</span>
+
+              <div class="panel">
+                <span class="status status-next">PRÓXIMA</span>
+                <h3>Avaliação psicossocial</h3>
+                <p>Etapa conduzida pela equipe técnica responsável.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-mark">5</span>
+
+              <div class="panel">
+                <span class="status status-next">FUTURA</span>
+                <h3>Decisão de habilitação</h3>
+                <p>Acompanhamento da análise e orientações oficiais.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-mark">6</span>
+
+              <div class="panel">
+                <span class="status status-next">FUTURA</span>
+                <h3>Acompanhamento</h3>
+                <p>Orientações e apoio durante as próximas fases.</p>
+              </div>
+            </article>
+
+          </div>
+
+
+          <!-- MÓDULOS -->
+          <div class="panel modules-panel" id="modulesPanel" hidden>
+
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">TRILHA EDUCATIVA</span>
+                <h3>Aprender também é acolher</h3>
+              </div>
+
+              <button class="icon-btn" id="closeModules" type="button" aria-label="Fechar módulos">
+                ×
+              </button>
+            </div>
+
+            <div class="module-list">
+
+              <label>
+                <input type="checkbox" checked>
+                <span>Preparação emocional</span>
+                <small>Concluído</small>
+              </label>
+
+              <label>
+                <input type="checkbox" checked>
+                <span>Direitos e proteção integral</span>
+                <small>Concluído</small>
+              </label>
+
+              <label>
+                <input type="checkbox">
+                <span>Construção de vínculos</span>
+                <small>Em aberto</small>
+              </label>
+
+              <label>
+                <input type="checkbox">
+                <span>Acolhimento e adaptação</span>
+                <small>Em aberto</small>
+              </label>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =====================================
+             DOCUMENTOS
+        ====================================== -->
+        <section class="page" id="page-documentos">
+
+          <div class="page-title">
+            <span class="eyebrow">CENTRAL DE ARQUIVOS</span>
+            <h1>Meus documentos</h1>
+            <p class="muted">Organize seus arquivos em um só lugar.</p>
+          </div>
+
+          <div class="doc-summary">
+            <div class="panel">
+              <strong id="docReceivedCount">7</strong>
+              <span>Recebidos</span>
+            </div>
+
+            <div class="panel">
+              <strong id="docPendingCount">2</strong>
+              <span>Pendentes</span>
+            </div>
+
+            <div class="panel">
+              <strong>5</strong>
+              <span>Conferidos</span>
+            </div>
+          </div>
+
+          <div class="panel upload-panel">
+
+            <div class="upload-symbol">＋</div>
+
+            <div>
+              <h3>Adicionar documento</h3>
+              <p class="muted">Selecione um arquivo para simular o envio.</p>
+            </div>
+
+            <label class="btn btn-primary">
+              Escolher arquivo
+              <input
+                type="file"
+                id="fileUpload"
+                hidden
+                accept=".pdf,.jpg,.jpeg,.png">
+            </label>
+
+          </div>
+
+
+          <div class="panel">
+
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">SEUS ARQUIVOS</span>
+                <h3>Lista de documentos</h3>
+              </div>
+
+              <select id="docFilter" class="select-control">
+                <option value="todos">Todos</option>
+                <option value="pendente">Pendentes</option>
+                <option value="conferido">Conferidos</option>
+              </select>
+            </div>
+
+            <div class="doc-list" id="docList">
+
+              <div class="doc-row" data-status="conferido">
+                <span class="file-icon">PDF</span>
+
+                <div>
+                  <b>Documento de identificação</b>
+                  <small>PDF • 1,2 MB</small>
+                </div>
+
+                <span class="status status-done">CONFERIDO</span>
+              </div>
+
+              <div class="doc-row" data-status="conferido">
+                <span class="file-icon">PDF</span>
+
+                <div>
+                  <b>Comprovante de residência</b>
+                  <small>PDF • 840 KB</small>
+                </div>
+
+                <span class="status status-done">CONFERIDO</span>
+              </div>
+
+              <div class="doc-row" data-status="pendente">
+                <span class="file-icon">PDF</span>
+
+                <div>
+                  <b>Certidão atualizada</b>
+                  <small>Aguardando envio</small>
+                </div>
+
+                <span class="status status-progress">PENDENTE</span>
+              </div>
+
+              <div class="doc-row" data-status="pendente">
+                <span class="file-icon">PDF</span>
+
+                <div>
+                  <b>Comprovante complementar</b>
+                  <small>Aguardando conferência</small>
+                </div>
+
+                <span class="status status-progress">PENDENTE</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <p class="privacy-note">
+            Ambiente demonstrativo. Não envie documentos reais ou dados pessoais neste protótipo.
+          </p>
+
+        </section>
+
+
+        <!-- =====================================
+             PERFIS AFETIVOS
+        ====================================== -->
+        <section class="page" id="page-perfis">
+
+          <div class="page-title">
+            <span class="eyebrow">ENCONTROS E HISTÓRIAS</span>
+            <h1>Perfis afetivos</h1>
+            <p class="muted">Conteúdos demonstrativos para conhecer esta área.</p>
+          </div>
+
+          <div class="filter-row">
+
+            <div class="search-box">
+              ⌕
+              <input
+                id="profileSearch"
+                type="search"
+                placeholder="Buscar por código ou interesse..."
+                aria-label="Buscar perfis">
+            </div>
+
+            <select class="select-control" id="ageFilter" aria-label="Filtrar perfis">
+              <option value="todos">Todas as faixas</option>
+              <option value="pequenos">Primeira infância</option>
+              <option value="maiores">Infância</option>
+            </select>
+
+          </div>
+
+
+          <div class="profile-grid" id="profileGrid">
+
+            <article class="profile-card" data-age="pequenos">
+
+              <div class="profile-art art-one">☀</div>
+
+              <div class="profile-content">
+                <span class="tag tag-lilac">PERFIL DEMONSTRATIVO</span>
+                <h3>Perfil A-01</h3>
+                <p>Gosta de histórias, música e atividades criativas.</p>
+
+                <button class="btn btn-soft btn-full profile-more" type="button" data-profile="Perfil A-01">
+                  Ver informações
+                </button>
+              </div>
+
+            </article>
+
+            <article class="profile-card" data-age="maiores">
+
+              <div class="profile-art art-two">✿</div>
+
+              <div class="profile-content">
+                <span class="tag tag-pink">PERFIL DEMONSTRATIVO</span>
+                <h3>Perfil B-02</h3>
+                <p>Interesse por jogos, natureza e novas descobertas.</p>
+
+                <button class="btn btn-soft btn-full profile-more" type="button" data-profile="Perfil B-02">
+                  Ver informações
+                </button>
+              </div>
+
+            </article>
+
+            <article class="profile-card" data-age="maiores">
+
+              <div class="profile-art art-three">☁</div>
+
+              <div class="profile-content">
+                <span class="tag tag-peach">PERFIL DEMONSTRATIVO</span>
+                <h3>Perfil C-03</h3>
+                <p>Curiosidade por desenho, leitura e brincadeiras.</p>
+
+                <button class="btn btn-soft btn-full profile-more" type="button" data-profile="Perfil C-03">
+                  Ver informações
+                </button>
+              </div>
+
+            </article>
+
+          </div>
+
+          <p class="privacy-note">
+            Os perfis são fictícios e ilustrativos. Informações reais são tratadas apenas pelos canais oficiais e autorizados.
+          </p>
+
+        </section>
+
+
+        <!-- =====================================
+             AGENDA
+        ====================================== -->
+        <section class="page" id="page-agenda">
+
+          <div class="page-title">
+            <span class="eyebrow">ORGANIZAÇÃO</span>
+            <h1>Minha agenda</h1>
+            <p class="muted">Veja seus próximos compromissos.</p>
+          </div>
+
+          <div class="panel agenda-feature">
+
+            <div class="date-tile">
+              <small>NOV</small>
+              <strong>18</strong>
+            </div>
+
+            <div class="agenda-info">
+              <span class="status status-progress">PRÓXIMO COMPROMISSO</span>
+              <h3>Entrevista psicossocial</h3>
+              <p>14:00 • Atendimento presencial</p>
+              <small>Local: Fórum / Setor Técnico</small>
+            </div>
+
+            <button
+              class="icon-btn"
+              id="addCalendar"
+              type="button"
+              title="Adicionar à agenda"
+              aria-label="Adicionar à agenda">
+              ＋
+            </button>
+
+          </div>
+
+
+          <div class="panel">
+
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">LEMBRETES</span>
+                <h3>Prepare-se com tranquilidade</h3>
+              </div>
+            </div>
+
+            <div class="reminder-list">
+
+              <label>
+                <input type="checkbox">
+                <span>Conferir orientações da equipe</span>
+              </label>
+
+              <label>
+                <input type="checkbox">
+                <span>Separar documentos solicitados</span>
+              </label>
+
+              <label>
+                <input type="checkbox">
+                <span>Confirmar horário do compromisso</span>
+              </label>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MENSAGENS
+        ====================================== -->
+        <section class="page" id="page-mensagens">
+
+          <div class="page-title">
+            <span class="eyebrow">CANAL DE ATENDIMENTO</span>
+            <h1>Mensagens</h1>
+            <p class="muted">Converse com a equipe de orientação.</p>
+          </div>
+
+          <div class="panel message-panel">
+
+            <div class="message-head">
+
+              <span class="avatar">E</span>
+
+              <div>
+                <b>Equipe Novo Lar</b>
+                <small>Canal demonstrativo • respostas simuladas</small>
+              </div>
+
+              <span class="online-dot"></span>
+
+            </div>
+
+
+            <div class="chat-history" id="teamChat">
+
+              <div class="bubble received">
+                Olá! Este é o canal demonstrativo do Novo Lar.
+                Como podemos ajudar?
+              </div>
+
+              <div class="bubble sent">
+                Gostaria de saber sobre as próximas etapas.
+              </div>
+
+              <div class="bubble received">
+                Você pode acompanhar as etapas na área “Minha jornada”.
+                Para orientações oficiais, procure a equipe responsável.
+              </div>
+
+            </div>
+
+
+            <form class="chat-compose" id="teamChatForm">
+
+              <input
+                id="teamMessage"
+                type="text"
+                placeholder="Escreva uma mensagem..."
+                autocomplete="off"
+                required>
+
+              <button class="btn btn-primary" type="submit" aria-label="Enviar mensagem">
+                ➤
+              </button>
+
+            </form>
+
+          </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MEU PERFIL
+        ====================================== -->
+        <section class="page" id="page-perfil">
+
+          <div class="page-title">
+            <span class="eyebrow">SEUS DADOS</span>
+            <h1>Meu perfil</h1>
+            <p class="muted">Personalize suas informações de demonstração.</p>
+          </div>
+
+          <div class="panel profile-edit">
+
+            <div class="profile-photo-wrap">
+
+              <img
+                id="profilePhoto"
+                src="logo-novo-lar.jpg"
+                alt="Foto de perfil">
+
+              <label class="photo-edit" title="Alterar foto">
+                ＋
+                <input
+                  type="file"
+                  id="photoUpload"
+                  accept="image/*"
+                  hidden>
+              </label>
+
+            </div>
+
+            <div>
+              <h3 id="profileNameTitle">Mariana Souza</h3>
+              <p class="muted">Perfil conectado • Conta demonstrativa</p>
+            </div>
+
+          </div>
+
+
+          <form class="panel profile-form" id="profileForm">
+
+            <label>
+              Nome de exibição
+              <input id="profileName" type="text" value="Mariana Souza" required maxlength="60">
+            </label>
+
+            <label>
+              E-mail demonstrativo
+              <input id="profileEmail" type="email" value="mariana@exemplo.com">
+            </label>
+
+            <label>
+              Preferência de contato
+              <select>
+                <option>E-mail</option>
+                <option>Mensagens</option>
+              </select>
+            </label>
+
+            <button class="btn btn-primary" type="submit">
+              Salvar alterações
+            </button>
+
+          </form>
+
+          <p class="privacy-note">
+            Não informe CPF, CNH, senhas ou dados sensíveis.
+            Este protótipo não possui conexão com sistemas oficiais.
+          </p>
+
+        </section>
+
+
+        <!-- =====================================
+             SOBRE O PROJETO
+        ====================================== -->
+        <section class="page" id="page-projeto">
+
+          <div class="page-title">
+            <span class="eyebrow">CONHEÇA NOSSO TRABALHO</span>
+            <h1>Projeto Novo Lar</h1>
+            <p class="muted">Cuidado, informação e acolhimento.</p>
+          </div>
+
+          <section class="panel projeto-intro">
+
+            <h2>Conheça nosso projeto</h2>
+
+            <p>
+              O Novo Lar é um projeto acadêmico que busca organizar informações
+              sobre o processo de adoção de crianças e adolescentes, oferecendo
+              um ambiente demonstrativo de orientação, acompanhamento e acolhimento.
+            </p>
+
+          </section>
+
+
+          <!-- GALERIA -->
+          <div class="projeto-gallery">
+
+            <article class="projeto-photo">
+              <img
+                src="imagens/perfil-bencio.png"
+                alt="Exemplo visual de perfil do projeto">
+
+              <h3>Exemplo de perfil</h3>
+            </article>
+
+            <article class="projeto-photo">
+              <img
+                src="imagens/apresentacao-novo-lar.png"
+                alt="Apresentação do projeto Novo Lar">
+
+              <h3>Apresentação do Novo Lar</h3>
+            </article>
+
+            <article class="projeto-photo">
+              <img
+                src="imagens/certezas-suposicoes-duvidas.png"
+                alt="Quadro de certezas, suposições e dúvidas">
+
+              <h3>Certezas, suposições e dúvidas</h3>
+            </article>
+
+          </div>
+
+
+          <div class="projeto-link">
+
+            <h3>Veja nosso planejamento completo</h3>
+
+            <p>
+              Acesse o quadro de desenvolvimento do projeto.
+            </p>
+
+            <a
+              href="https://miro.com/app/board/uXjVG6Fff7U=/?share_link_id=250911390436"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary">
+              Acessar o quadro do Miro →
+            </a>
+
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- RODAPÉ -->
+      <footer class="footer">
+        <span>♡ Novo Lar</span>
+        <span>Cuidado, respeito e acolhimento • IFPR</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- =====================================
+       ASSISTENTE LIA
+  ====================================== -->
+  <div class="chat-widget" id="liaWidget" aria-live="polite">
+
+    <div class="lia-header">
+
+      <div class="lia-avatar">✦</div>
+
+      <div>
+        <b>Lia</b>
+        <small>Assistente virtual demonstrativa</small>
+      </div>
+
+      <button id="closeChat" type="button" aria-label="Fechar">
+        ×
+      </button>
+
+    </div>
+
+
+    <div class="lia-body" id="liaBody">
+
+      <div class="bubble received">
+        Olá! Sou a Lia. Posso ajudar você a encontrar uma área do site. ♡
+      </div>
+
+      <div class="suggestions">
+        <button type="button">Ver documentos</button>
+        <button type="button">Minha jornada</button>
+        <button type="button">Agenda</button>
+      </div>
+
+    </div>
+
+
+    <form class="lia-compose" id="liaForm">
+
+      <input
+        id="liaInput"
+        type="text"
+        placeholder="Digite sua dúvida..."
+        autocomplete="off"
+        required>
+
+      <button type="submit" aria-label="Enviar mensagem">
+        ➤
+      </button>
+
+    </form>
+
+  </div>
+
+
+  <!-- AVISOS -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+      <button
+        class="modal-close"
+        id="modalClose"
+        type="button"
+        aria-label="Fechar janela">
+        ×
+      </button>
+
+      <div id="modalContent"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
